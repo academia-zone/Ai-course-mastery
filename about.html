@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="page_about_title">Course Details | AI Web Design Mastery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-cards-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            .about-cards-row { grid-template-columns: 1fr; }
+        }
+        ul.clean-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1.5rem;
+        }
+        ul.clean-list li {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        ul.clean-list li i {
+            color: var(--color-blue);
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body class="lang-en">
+
+    <header class="navbar fade-in">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span data-key="logo_text">AI Web Mastery</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav_home">Home</a></li>
+                <li><a href="about.html" class="active" data-key="nav_about">About</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <i class="fa-solid fa-globe"></i>
+                    <select id="langSwitch">
+                        <option value="en">English</option>
+                        <option value="ur">اردو</option>
+                    </select>
+                </div>
+                <a href="admission.html" class="btn btn-primary btn-sm sticky-btn" data-key="nav_apply">Admission Board</a>
+            </div>
+        </div>
+    </header>
+
+    <div style="height: 100px; background-color: var(--color-silver);"></div>
+
+    <section class="section-padding bg-silver slide-up">
+        <div class="container text-center">
+            <div class="pill-badge" style="background-color: var(--color-blue); color: var(--color-white); box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);" data-key="badge_specially">ESPECIALLY FOR FEMALES</div>
+            <h2 class="section-title" data-key="about_tagline">Perfect for women who want to learn, grow, and earn from home</h2>
+        </div>
+    </section>
+
+    <section class="section-padding slide-up">
+        <div class="container about-cards-row">
+            
+            <div class="glow-box">
+                <h3 data-key="header_learn" style="font-size: 1.8rem; color: var(--color-blue-dark);">📚 What You Will Learn</h3>
+                <ul class="clean-list text-left">
+                    <li><i class="fa-solid fa-check"></i> <span data-key="learn_pt1">Web design basics</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-key="learn_pt2">UI & layout understanding</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-key="learn_pt3">Beginner-friendly tools</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-key="learn_pt4">Creating simple websites</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-key="learn_pt5">Step-by-step guidance</span></li>
+                </ul>
+            </div>
+
+            <div class="glow-box">
+                <h3 data-key="header_why" style="font-size: 1.8rem; color: var(--color-blue-dark);">✨ Why Join This Course</h3>
+                <ul class="clean-list text-left">
+                    <li><i class="fa-solid fa-star"></i> <span data-key="join_pt1">Learn from home</span></li>
+                    <li><i class="fa-solid fa-star"></i> <span data-key="join_pt2">Build a valuable skill</span></li>
+                    <li><i class="fa-solid fa-star"></i> <span data-key="join_pt3">Beginner-friendly training</span></li>
+                    <li><i class="fa-solid fa-star"></i> <span data-key="join_pt4">Learn AI tools</span></li>
+                    <li><i class="fa-solid fa-star"></i> <span data-key="join_pt5">Supportive female environment</span></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="container text-center" style="margin-top: 4rem; position: relative;">
+            
+            <!-- Animated Floating Flashes -->
+            <div class="glow-box float-widget" style="top: -60px; left: 5%; padding: 0.8rem 1.5rem; font-weight: 800; transform: rotate(-5deg); box-shadow: 0 0 25px rgba(14, 165, 233, 0.8); font-size: 1.2rem; background: var(--color-white); z-index: 1;">
+                <i class="fa-solid fa-tags" style="color: var(--color-blue);"></i> <span data-key="float_fee">Fee: Rs.3000</span>
+            </div>
+            
+            <div class="glow-box float-widget reverse" style="bottom: -20px; right: 5%; padding: 0.8rem 1.5rem; font-weight: 800; transform: rotate(5deg); box-shadow: 0 0 25px rgba(14, 165, 233, 0.8); background: var(--color-blue-dark); color: var(--color-white); font-size: 1.2rem; z-index: 1;">
+                <i class="fa-solid fa-video" style="color: var(--color-blue-light);"></i> <span data-key="float_zoom">Zoom Live Classes</span>
+            </div>
+
+            <div class="highlight-note" style="font-size: 1.5rem; border-radius: var(--radius-md); border: none; box-shadow: 0 0 20px rgba(14, 165, 233, 0.4); position: relative; z-index: 2;" data-key="class_info">
+                🎥 Live Classes via Zoom
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <span class="pill-badge" style="font-size: 0.8rem;" data-key="extra_note">📢 Advanced Course available after completion</span>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <a href="admission.html" class="btn btn-primary btn-large" data-key="btn_go_admission">Take me to the Admission Board</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact">
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span data-key="footer_contact">0333-8926512</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>amnarajabali512@gmail.com</span>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    <strong data-key="footer_note">Course Starting Soon – Limited Seats Available</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Contact -->
+    <div class="floating-social">
+        <a href="https://wa.me/923338926512" target="_blank" class="social-btn whatsapp-contact">
+            <i class="fa-brands fa-whatsapp" style="color: white;"></i>
+            <span class="social-text">Contact Us</span>
+        </a>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-key="page_admission_title">Admission Board | AI Web Design Mastery</title>
+    <!-- Use Google Fonts: Inter for English, Noto Nastaliq Urdu for Urdu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admission-hero {
+            padding: 8rem 0 3rem;
+            background: linear-gradient(135deg, var(--color-silver) 0%, var(--color-blue-light) 100%);
+            text-align: center;
+        }
+        .form-section-title {
+            font-size: 1.2rem;
+            color: var(--color-blue-dark);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--color-silver-dark);
+            padding-bottom: 0.5rem;
+            margin-top: 1.5rem;
+        }
+        .payment-info-box {
+            background-color: var(--color-silver);
+            border: 1px dashed var(--color-blue);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .payment-info-box p {
+            margin-bottom: 0.25rem;
+            font-weight: 600;
+        }
+        
+        /* Certificate Styles */
+        .certificate-container {
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+        .certificate {
+            background-color: white;
+            border: 8px solid var(--color-blue);
+            padding: 4px;
+            border-radius: 8px;
+            margin: 0 auto 1.5rem;
+            max-width: 600px;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            color: #333;
+            direction: ltr; /* Keep certificate layout consistent */
+        }
+        .certificate-inner {
+            border: 2px dashed var(--color-silver-dark);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+        }
+        .cert-header {
+            margin-bottom: 1.5rem;
+        }
+        .cert-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+            color: var(--color-blue-dark);
+        }
+        .cert-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        .cert-body {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        .cert-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-blue);
+            margin: 1rem 0;
+            border-bottom: 2px solid var(--color-blue);
+            display: inline-block;
+            padding: 0 1rem;
+            text-transform: capitalize;
+        }
+        .cert-course {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            margin: 1rem 0 1.5rem;
+            background-color: var(--color-blue-dark);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cert-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            border-top: 2px solid var(--color-silver-dark);
+            padding-top: 1rem;
+            font-size: 1rem;
+            text-align: left;
+        }
+        .cert-footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="lang-en">
+
+    <!-- Header Navigation -->
+    <header class="navbar fade-in">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-laptop-code"></i>
+                <span data-key="logo_text">AI Web Mastery</span>
+            </div>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" data-key="nav_home">Home</a></li>
+                <li><a href="about.html" data-key="nav_about">About</a></li>
+            </ul>
+
+            <div class="nav-controls">
+                <div class="lang-selector">
+                    <i class="fa-solid fa-globe"></i>
+                    <select id="langSwitch">
+                        <option value="en">English</option>
+                        <option value="ur">اردو</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Admission Hero -->
+    <section class="admission-hero slide-up">
+        <div class="container">
+            <h1 class="section-title text-blue" data-key="admission_board_title">Admission Board</h1>
+            <p class="section-desc mx-auto max-w-lg" data-key="admission_board_desc">Secure your spot in the AI Web Design Mastery course. Please complete all fields and upload your payment proof to finalize enrollment.</p>
+        </div>
+    </section>
+
+    <!-- Admission Form Section -->
+    <section class="admission section-padding slide-up" style="padding-top: 2rem;">
+        <div class="container">
+            <div class="form-wrapper">
+                
+                <form id="enrollmentForm" class="modern-form">
+
+                    <!-- Personal Information -->
+                    <h3 class="form-section-title" data-key="fs_personal">Personal Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullName" data-key="lbl_name">Full Name *</label>
+                            <input type="text" id="fullName" name="name" required placeholder="E.g. Ayesha Khan">
+                        </div>
+                        <div class="form-group">
+                            <label for="fatherName" data-key="lbl_father_name">Father's Name *</label>
+                            <input type="text" id="fatherName" name="father_name" required placeholder="E.g. Ali Khan">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="genderSelect" data-key="lbl_gender">Gender *</label>
+                            <select id="genderSelect" name="gender" required>
+                                <option value="" disabled selected data-key="opt_gender_select">Select Gender</option>
+                                <option value="Female" data-key="opt_female">Female</option>
+                                <option value="Male" data-key="opt_male">Male</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="phoneNum" data-key="lbl_phone">Phone Number (WhatsApp) *</label>
+                            <input type="tel" id="phoneNum" name="phone" required placeholder="03XXXXXXXXX">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emailAddr" data-key="lbl_email">Email (Optional)</label>
+                        <input type="email" id="emailAddr" name="email" placeholder="ayesha@example.com">
+                    </div>
+
+                    <!-- Course Information -->
+                    <h3 class="form-section-title" data-key="fs_course">Course Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="courseSelect" data-key="lbl_course">Selected Course *</label>
+                            <select id="courseSelect" name="course" required>
+                                <option value="AI Web Design Mastery" selected data-key="opt_course_1">AI Web Design Mastery</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="feeAmount" data-key="lbl_fee_amount">Course Fee *</label>
+                            <input type="text" id="feeAmount" name="fee_amount" value="Rs. 3000" readonly style="background: var(--color-silver-dark); font-weight: 600; cursor: not-allowed;">
+                        </div>
+                    </div>
+
+                    <!-- Payment Information -->
+                    <h3 class="form-section-title" data-key="fs_payment">Payment Details</h3>
+                    
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="paymentMethod" data-key="lbl_payment_method">Transfer Made To *</label>
+                            <select id="paymentMethod" name="payment_method" required>
+                                <option value="" disabled selected data-key="opt_select_bank">Select Account</option>
+                                <option value="JazzCash">JazzCash</option>
+                                <option value="EasyPaisa">EasyPaisa</option>
+                                <option value="Meezan Bank">Meezan Bank</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transactionId" data-key="lbl_trx_id">Transaction ID (TID) *</label>
+                            <input type="text" id="transactionId" name="transaction_id" required placeholder="e.g. 012345678912">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentReceipt" data-key="lbl_receipt">Upload Payment Receipt (Screenshot/Picture) *</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="paymentReceipt" name="payment_receipt" accept="image/png, image/jpeg, image/jpg" required>
+                            <img id="receiptPreview" class="file-preview" alt="Receipt Preview">
+                        </div>
+                        <small style="color: var(--color-text-light); margin-top: 0.25rem; display: block;" data-key="lbl_receipt_help">Max file size: 5MB. Acceptable formats: JPG, PNG.</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn" style="margin-top: 1rem;">
+                        <span data-key="btn_submit_admission">Submit Admission Details</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <div id="successMessage" class="success-message hidden">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3 class="msg-text" data-key="msg_wa_title" style="margin-bottom: 0.5rem;">Ready to Send!</h3>
+                    <p class="msg-sub" data-key="msg_wa_desc" style="margin-bottom: 1.5rem;">Click the button below to send your details directly to our WhatsApp. Don't forget to attach your payment receipt photo there!</p>
+                    <a href="#" id="waRedirectBtn" class="btn btn-primary" target="_blank" style="margin-bottom: 1.5rem;">
+                        <span data-key="btn_send_wa">Send to WhatsApp</span> <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <!-- Certificate Area -->
+                    <div id="certificateContainer" class="certificate-container hidden">
+                        <div id="printableCertificate" class="certificate">
+                            <div class="certificate-inner">
+                                <div class="cert-header">
+                                    <h2 class="cert-title">Admission Confirmed</h2>
+                                    <p class="cert-subtitle">AI WEB DESIGN MASTERY</p>
+                                </div>
+                                <div class="cert-body">
+                                    <p style="margin-bottom: 0.5rem;">This is to certify that</p>
+                                    <h3 id="certName" class="cert-name">[Name]</h3>
+                                    <p>D/O <strong id="certFatherName">[Father Name]</strong></p>
+                                    <p>has successfully submitted the admission application for</p>
+                                    <h4 class="cert-course">AI Web Design Mastery</h4>
+                                </div>
+                                <div class="cert-footer">
+                                    <p><strong>Roll No:</strong> <span id="certRollNo"></span></p>
+                                    <p><strong>Date:</strong> <span id="certDate"></span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="downloadCertBtn" class="btn btn-primary btn-full" style="background-color: var(--color-blue-dark); color: white;">
+                            <i class="fa-solid fa-download"></i> <span data-key="btn_download_cert">Download Admission Certificate</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact">
+                    <div>
+                        <i class="fa-solid fa-phone"></i>
+                        <span data-key="footer_contact">0333-8926512</span>
+                    </div>
+                    <div>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>amnarajabali512@gmail.com</span>
+                    </div>
+                </div>
+                <div class="footer-note">
+                    <strong data-key="footer_note">Course Starting Soon – Limited Seats Available</strong>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Contact -->
+    <div class="floating-social">
+        <a href="https://wa.me/923338926512" target="_blank" class="social-btn whatsapp-contact">
+            <i class="fa-brands fa-whatsapp" style="color: white;"></i>
+            <span class="social-text">Contact Us</span>
+        </a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
