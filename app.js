@@ -433,6 +433,11 @@ if (aiChatToggle && aiChatBox) {
         if (q.includes('apply') || q.includes('admission') || q.includes('داخلہ')) {
             return isUrdu ? "آپ ایڈمشن بورڈ کے پیج پر جا کر داخلہ فارم جمع کرا سکتی ہیں۔" : "You can submit your admission form by visiting the Admission Board page.";
         }
+        if (q.includes('problem') || q.includes('error') || q.includes('issue') || q.includes('help') || q.includes('not working') || q.includes('مسئلہ') || q.includes('مدد') || q.includes('خراب')) {
+            return isUrdu 
+                ? "اگر آپ کو کسی قسم کا مسئلہ پیش آ رہا ہے (جیسے فارم جمع نہ ہونا یا کوئی ایرر)، تو براہ کرم اسکرین شاٹ کے ساتھ ہمارے واٹس ایپ نمبر پر رابطہ کریں تاکہ ہم فوراً مدد کر سکیں۔"
+                : "If you are facing any technical problem or issues (like form not submitting), please reach out to our support team on WhatsApp with a screenshot so we can assist you immediately.";
+        }
 
         return isUrdu 
             ? "میں ابھی سیکھ رہا ہوں۔ مزید معلومات کے لیے برائے مہربانی واٹس ایپ پر رابطہ کریں۔" 
