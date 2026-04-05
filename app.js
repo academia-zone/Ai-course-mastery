@@ -65,6 +65,9 @@ const translations = {
         "btn_send_wa": "Send to WhatsApp",
         "btn_download_cert": "Download Admission Certificate",
 
+        "float_whatsapp": "Contact Us",
+        "ai_title": "AI Assistant",
+        "ai_greeting": "Hello! I am your AI assistant. How can I help you regarding the course?",
         "footer_contact": "0333-8926512",
         "footer_note": "Course Starting Soon – Limited Seats Available"
     },
@@ -130,6 +133,9 @@ const translations = {
         "btn_send_wa": "واٹس ایپ پر بھیجیں",
         "btn_download_cert": "ایڈمشن سرٹیفکیٹ ڈاؤنلوڈ کریں",
 
+        "float_whatsapp": "رابطہ کریں",
+        "ai_title": "اے آئی اسسٹنٹ",
+        "ai_greeting": "ہیلو! میں آپ کا اے آئی اسسٹنٹ ہوں۔ میں آپ کی کیا مدد کر سکتا ہوں؟",
         "footer_contact": "0333-8926512",
         "footer_note": "کورس جلد شروع ہو رہا ہے – محدود نشستیں"
     }
@@ -163,6 +169,7 @@ function setLanguage(lang) {
     const fullNameInput = document.getElementById('fullName');
     const fatherNameInput = document.getElementById('fatherName');
     const phoneInput = document.getElementById('phoneNum');
+    const aiInput = document.getElementById('aiChatInput');
     
     if (fullNameInput && fatherNameInput && phoneInput) {
         if (lang === 'ur') {
@@ -174,6 +181,10 @@ function setLanguage(lang) {
             fatherNameInput.placeholder = "E.g. Ali Khan";
             phoneInput.placeholder = "03XXXXXXXXX";
         }
+    }
+
+    if (aiInput) {
+        aiInput.placeholder = lang === 'ur' ? "اپنا سوال لکھیں..." : "Type your question...";
     }
 }
 
@@ -344,4 +355,87 @@ if (downloadCertBtn) {
             alert('Failed to download certificate. Please try again.');
         });
     });
+}
+
+// AI Chatbot Logic
+const aiChatToggle = document.getElementById('aiChatToggle');
+const aiChatBox = document.getElementById('aiChatBox');
+const aiChatClose = document.getElementById('aiChatClose');
+const aiChatSend = document.getElementById('aiChatSend');
+const aiChatInput = document.getElementById('aiChatInput');
+const aiChatBody = document.getElementById('aiChatBody');
+
+if (aiChatToggle && aiChatBox) {
+    // Toggle Chat
+    aiChatToggle.addEventListener('click', () => {
+        aiChatBox.classList.toggle('hidden');
+        if (!aiChatBox.classList.contains('hidden') && aiChatInput) {
+            aiChatInput.focus();
+        }
+    });
+
+    if (aiChatClose) {
+        aiChatClose.addEventListener('click', () => {
+            aiChatBox.classList.add('hidden');
+        });
+    }
+
+    // Send Message Logic
+    function handleChatSend() {
+        if (!aiChatInput) return;
+        const text = aiChatInput.value.trim();
+        if (!text) return;
+
+        // Add user message
+        appendMessage('user', text);
+        aiChatInput.value = '';
+
+        // Simulate typing and AI response
+        setTimeout(() => {
+            const response = getAIResponse(text);
+            appendMessage('bot', response);
+        }, 600);
+    }
+
+    if (aiChatSend && aiChatInput) {
+        aiChatSend.addEventListener('click', handleChatSend);
+        aiChatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChatSend();
+        });
+    }
+
+    function appendMessage(sender, text) {
+        if (!aiChatBody) return;
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('chat-message', sender);
+        msgDiv.innerHTML = `<p>${text}</p>`;
+        aiChatBody.appendChild(msgDiv);
+        aiChatBody.scrollTop = aiChatBody.scrollHeight;
+    }
+
+    // Very basic dictionary-based simulated AI logic
+    function getAIResponse(input) {
+        const q = input.toLowerCase();
+        const isUrdu = currentLang === 'ur';
+
+        if (q.includes('fee') || q.includes('price') || q.includes('cost') || q.includes('فیس') || q.includes('قیمت')) {
+            return isUrdu ? "اس کورس کی فیس 3000 روپے ہے۔" : "The course fee is Rs.3000.";
+        }
+        if (q.includes('class') || q.includes('zoom') || q.includes('time') || q.includes('کلاس')) {
+            return isUrdu ? "تمام کلاسیں زوم (Zoom) پر لائیو ہوں گی۔" : "All classes are conducted live on Zoom.";
+        }
+        if (q.includes('women') || q.includes('female') || q.includes('girl') || q.includes('خواتین') || q.includes('لڑکی')) {
+            return isUrdu ? "جی ہاں، یہ کورس خاص طور پر خواتین کے لیے بنایا گیا ہے۔" : "Yes, this course is designed exclusively for women.";
+        }
+        if (q.includes('certificate') || q.includes('سرٹیفکیٹ')) {
+            return isUrdu ? "داخلہ فارم جمع کراتے ہی آپ کو اپنا داخلہ سرٹیفکیٹ ڈاؤنلوڈ کرنے کے لیے مل جائے گا۔" : "As soon as you submit the admission form, you can download your admission certificate.";
+        }
+        if (q.includes('apply') || q.includes('admission') || q.includes('داخلہ')) {
+            return isUrdu ? "آپ ایڈمشن بورڈ کے پیج پر جا کر داخلہ فارم جمع کرا سکتی ہیں۔" : "You can submit your admission form by visiting the Admission Board page.";
+        }
+
+        return isUrdu 
+            ? "میں ابھی سیکھ رہا ہوں۔ مزید معلومات کے لیے برائے مہربانی واٹس ایپ پر رابطہ کریں۔" 
+            : "I'm still learning! For more details, please contact our team on WhatsApp.";
+    }
 }

@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
     <style>
         .about-cards-row {
             display: grid;
@@ -150,10 +150,34 @@
     <div class="floating-social">
         <a href="https://wa.me/923338926512" target="_blank" class="social-btn whatsapp-contact">
             <i class="fa-brands fa-whatsapp" style="color: white;"></i>
-            <span class="social-text">Contact Us</span>
+            <span class="social-text" data-key="float_whatsapp">Contact Us</span>
         </a>
     </div>
 
-    <script src="app.js"></script>
+    <!-- Floating AI Chatbot -->
+    <div class="ai-chat-widget">
+        <button id="aiChatToggle" class="ai-chat-toggle">
+            <i class="fa-solid fa-robot"></i>
+        </button>
+        <div id="aiChatBox" class="ai-chat-box hidden">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                    <i class="fa-solid fa-robot"></i> <span data-key="ai_title">AI Assistant</span>
+                </div>
+                <button id="aiChatClose" class="ai-chat-close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="aiChatBody" class="ai-chat-body">
+                <div class="chat-message bot">
+                    <p data-key="ai_greeting">Hello! I am your AI assistant. How can I help you regarding the course?</p>
+                </div>
+            </div>
+            <div class="ai-chat-footer">
+                <input type="text" id="aiChatInput" placeholder="Type your question...">
+                <button id="aiChatSend"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=2"></script>
 </body>
 </html>
